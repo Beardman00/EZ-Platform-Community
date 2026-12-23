@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Eigentijds huis in de avondzon">
+<defs>
+<linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6f9a"/><stop offset=".45" stop-color="#e79a6c"/><stop offset=".8" stop-color="#fbd28a"/><stop offset="1" stop-color="#fde6b0"/></linearGradient>
+<radialGradient id="zon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffd983" stop-opacity=".9"/><stop offset="1" stop-color="#ffb760" stop-opacity="0"/></radialGradient>
+<linearGradient id="raam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffb84d"/></linearGradient>
+<linearGradient id="gras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8a4a"/><stop offset="1" stop-color="#34502f"/></linearGradient>
+<linearGradient id="hout" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a36"/><stop offset="1" stop-color="#6b4226"/></linearGradient>
+<radialGradient id="gloed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#lucht)"/>
+<circle cx="610" cy="235" r="150" fill="url(#zon)"/>
+<circle cx="610" cy="235" r="34" fill="#fff3c4"/>
+<g fill="#fff0d2" opacity=".55"><ellipse cx="150" cy="90" rx="90" ry="12"/><ellipse cx="215" cy="104" rx="60" ry="9"/><ellipse cx="520" cy="70" rx="75" ry="9"/><ellipse cx="700" cy="125" rx="60" ry="7"/></g>
+<g fill="none" stroke="#3d3a52" stroke-width="2" stroke-linecap="round"><path d="M300 110q7-7 14 0q7-7 14 0"/><path d="M345 92q5-5 10 0q5-5 10 0"/></g>
+<path d="M0 270Q120 205 260 250T520 235T800 255V450H0Z" fill="#b8866f"/>
+<path d="M0 295Q160 240 330 280T640 262T800 285V450H0Z" fill="#8f7a5c"/>
+<path d="M0 320Q200 275 420 305T800 300V450H0Z" fill="#6f8150"/>
+<g fill="#3f5a38"><path d="M60 318l14-46 14 46z"/><path d="M92 320l11-36 11 36z"/><path d="M690 300l13-44 13 44z"/><path d="M722 303l10-34 10 34z"/><path d="M752 302l12-40 12 40z"/></g>
+<path d="M0 345Q250 315 480 335T800 330V450H0Z" fill="url(#gras)"/>
+<ellipse cx="400" cy="330" rx="250" ry="60" fill="url(#gloed)"/>
+<!-- boom links -->
+<rect x="168" y="270" width="10" height="80" fill="#4a3324"/>
+<circle cx="173" cy="235" r="46" fill="#2f5233"/><circle cx="145" cy="258" r="30" fill="#375e39"/><circle cx="203" cy="255" r="32" fill="#3d6a3e"/><circle cx="190" cy="222" r="24" fill="#5d8a47"/>
+<!-- huis -->
+<rect x="250" y="228" width="170" height="120" fill="#f2e6d3"/>
+<rect x="250" y="228" width="170" height="120" fill="#c98a5a" opacity=".18"/>
+<rect x="238" y="218" width="194" height="12" fill="#3a2f2a"/>
+<rect x="390" y="262" width="210" height="86" fill="url(#hout)"/>
+<g stroke="#5a371f" stroke-width="1.5" opacity=".6"><path d="M420 262v86M450 262v86M480 262v86M510 262v86M540 262v86M570 262v86"/></g>
+<rect x="378" y="252" width="236" height="11" fill="#3a2f2a"/>
+<rect x="292" y="192" width="18" height="28" fill="#4a3d37"/>
+<rect x="268" y="244" width="58" height="46" fill="url(#raam)"/><path d="M297 244v46M268 267h58" stroke="#3a2f2a" stroke-width="3"/>
+<rect x="346" y="244" width="56" height="46" fill="url(#raam)"/><path d="M374 244v46" stroke="#3a2f2a" stroke-width="3"/>
+<rect x="268" y="304" width="40" height="44" fill="#4a3324"/><circle cx="301" cy="327" r="2.5" fill="#ffd27a"/>
+<rect x="326" y="304" width="76" height="30" fill="url(#raam)"/>
+<rect x="408" y="276" width="176" height="72" fill="url(#raam)"/>
+<path d="M452 276v72M496 276v72M540 276v72" stroke="#3a2f2a" stroke-width="3.5"/>
+<path d="M430 348v-34h26v34M470 330h34v-12h-34z" fill="#8a4b22" opacity=".55"/>
+<circle cx="520" cy="296" r="7" fill="#fff8dc"/><path d="M520 276v14" stroke="#3a2f2a" stroke-width="1.5"/>
+<rect x="240" y="348" width="380" height="8" fill="#cdbba0"/>
+<circle cx="258" cy="300" r="4" fill="#fff3c4"/><circle cx="258" cy="300" r="14" fill="url(#gloed)"/>
+<!-- pad en tuin -->
+<path d="M282 356Q300 400 230 450H330Q345 395 308 356Z" fill="#e6d2ad"/>
+<g fill="#fff3c4"><circle cx="262" cy="392" r="3.5"/><circle cx="338" cy="398" r="3.5"/><circle cx="228" cy="428" r="4"/><circle cx="352" cy="432" r="4"/></g>
+<g fill="#2f5233"><ellipse cx="368" cy="356" rx="26" ry="13"/><ellipse cx="596" cy="354" rx="34" ry="16"/><ellipse cx="640" cy="358" rx="24" ry="12"/></g>
+<g fill="#e9a04e"><circle cx="360" cy="350" r="2.5"/><circle cx="376" cy="353" r="2.5"/><circle cx="590" cy="346" r="2.5"/><circle cx="610" cy="351" r="2.5"/><circle cx="640" cy="352" r="2.5"/></g>
+<!-- berk rechts -->
+<path d="M668 356V236" stroke="#e9dfcf" stroke-width="7"/>
+<circle cx="668" cy="222" r="38" fill="#7d9a4c"/><circle cx="694" cy="246" r="26" fill="#6a8a44"/><circle cx="646" cy="248" r="24" fill="#8fab57"/><circle cx="680" cy="206" r="18" fill="#c6c26a" opacity=".8"/>
+<path d="M0 410Q200 385 400 420T800 400V450H0Z" fill="#294028" opacity=".55"/>
+</svg>

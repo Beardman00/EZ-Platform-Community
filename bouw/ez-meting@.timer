@@ -1,0 +1,8 @@
+[Unit]
+Description=EZ controle %i elke 30 seconden
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=30s
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

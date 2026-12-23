@@ -1,0 +1,65 @@
+alias: EZ Thuis - storing en herstel
+description: >-
+  Meldt een storing na 2 minuten en daarna het herstel na 30 seconden up.
+  Gebruikt uitsluitend vaste teksten.
+
+triggers:
+  # Eén template: wisselen tussen storingswaarden herstart de 2 minuten niet.
+  - trigger: template
+    id: storing
+    value_template: >-
+      {{ states('sensor.ez_kuma') in ['platform_down', 'ha_down', 'both_down'] }}
+    for: "00:02:00"
+  - trigger: time_pattern
+    id: ververs
+    seconds: "/30"
+
+conditions: []
+
+actions:
+  - if:
+      - condition: trigger
+        id: ververs
+    then:
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.ez_kuma
+      - stop: Meting ververst
+
+  - condition: trigger
+    id: storing
+  - condition: template
+    value_template: "{{ states('sensor.ez_kuma') in ['platform_down', 'ha_down', 'both_down'] }}"
+  - action: __MELDER__
+    data:
+      title: EZ Thuis
+      message: Er is al 2 minuten een storing. Bekijk de systeemstatus thuis.
+      data:
+        tag: ez_kuma_status
+
+  # Ververs tijdens het wachten; herstel vereist 30 seconden onafgebroken up.
+  - repeat:
+      sequence:
+        - delay: "00:00:30"
+        - action: homeassistant.update_entity
+          target:
+            entity_id: sensor.ez_kuma
+      until:
+        - condition: state
+          entity_id: sensor.ez_kuma
+          state: "up"
+          for: "00:00:30"
+
+  - action: __MELDER__
+    data:
+      title: EZ Thuis
+      message: De statusmeting meldt weer dat alles bereikbaar is.
+      data:
+        tag: ez_kuma_status
+
+# Een storing wacht achter een lopende verversing en gaat niet verloren.
+# Tijdens herstel vullen verversingen de wachtrij binnen 1 minuut, zodat een
+# tweede storingstrigger (op zijn vroegst na 2 minuten) wordt geweigerd.
+mode: queued
+max: 3
+max_exceeded: silent

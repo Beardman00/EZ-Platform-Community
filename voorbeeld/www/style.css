@@ -1,0 +1,146 @@
+:root {
+  --bg: #f6ecdc; --kaart: #fffaf1; --inkt: #2c2418; --zacht: #6b5b47;
+  --rand: #e4d3b8; --accent: #b4491f; --accent-d: #8e3513;
+  --ok: #2f6b3c; --bad: #a3271b; --unk: #6b5b47;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--inkt);
+  background: linear-gradient(170deg, #fbf3e4, var(--bg) 55%, #efdcc0);
+  font: 400 clamp(1rem, .9rem + .5vw, 1.2rem)/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+p, h1, ul, ol { margin: 0; }
+.top, main { max-width: 78rem; margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.merk { font: 600 1.5rem/1 var(--serif); letter-spacing: .01em; }
+.merk-ez {
+  display: inline-block; padding: .3em .45em; margin-right: .15em; border-radius: .45em;
+  background: var(--accent); color: #fff8ec; font-family: system-ui, sans-serif; font-size: .8em; letter-spacing: .06em;
+}
+.tijd { display: flex; flex-direction: column; align-items: flex-end; }
+.klok { font: 600 clamp(2rem, 1.4rem + 3vw, 3.6rem)/1 var(--serif); font-variant-numeric: tabular-nums; }
+.datum { color: var(--zacht); font-size: .95em; }
+.datum::first-letter { text-transform: uppercase; }
+
+main { display: grid; gap: 1rem; }
+.held, .tegel {
+  background: var(--kaart); border: 1px solid var(--rand); border-radius: 1.4rem;
+  box-shadow: 0 1px 0 #fff inset, 0 12px 30px -18px rgba(90, 55, 20, .45);
+}
+.held { overflow: hidden; display: grid; }
+.held img { display: block; width: 100%; height: 100%; max-height: 46vh; object-fit: cover; object-position: 50% 62%; }
+.held-tekst { padding: clamp(1.1rem, 3vw, 2rem); display: grid; gap: .8rem; align-content: center; }
+h1 { font: 600 clamp(1.8rem, 1.3rem + 2.4vw, 3rem)/1.1 var(--serif); }
+.held-tekst p { color: var(--zacht); max-width: 34ch; }
+.knop {
+  display: flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 4.25rem; padding: .9rem 1.5rem; margin-top: .4rem; border-radius: 1.1rem;
+  background: var(--accent); color: #fffaf1; text-decoration: none;
+  font-weight: 700; font-size: 1.25em; box-shadow: 0 6px 0 var(--accent-d);
+}
+.knop:hover { background: #c2542a; }
+.knop:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--accent-d); }
+:focus-visible { outline: 4px solid #1d4f7a; outline-offset: 3px; }
+
+.tegels { display: grid; gap: .8rem; align-content: start; }
+summary {
+  list-style: none; cursor: pointer; min-height: 4.5rem; padding: .9rem 3.4rem .9rem 1.25rem;
+  display: grid; align-content: center; position: relative; border-radius: 1.4rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+"; position: absolute; right: 1rem; top: 50%; translate: 0 -50%;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px solid var(--rand);
+  display: grid; place-items: center; font-weight: 700; color: var(--accent);
+}
+details[open] > summary::after { content: "–"; }
+.t-titel { font: 600 1.25em/1.2 var(--serif); }
+.t-sub { color: var(--zacht); font-size: .92em; }
+.tegel > :not(summary) { margin: 0 1.25rem 1rem; }
+.lijst { list-style: none; padding: 0; border-top: 1px solid var(--rand); }
+.lijst li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--rand); }
+.st { font-weight: 700; white-space: nowrap; }
+.st::before, .t-sub[data-s]::before {
+  display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; margin-right: .45em;
+  border-radius: 50%; color: #fff; font-size: .85em; font-weight: 700; content: "?"; background: var(--unk);
+}
+[data-s="ok"] .st, .t-sub[data-s="ok"] { color: var(--ok); }
+[data-s="bad"] .st, .t-sub[data-s="bad"] { color: var(--bad); }
+[data-s="ok"] .st::before, .t-sub[data-s="ok"]::before { content: "✓"; background: var(--ok); }
+[data-s="bad"] .st::before, .t-sub[data-s="bad"]::before { content: "!"; background: var(--bad); }
+.stappen { padding-left: 1.3em; display: grid; gap: .5rem; }
+.klein { color: var(--zacht); font-size: .9em; }
+
+@media (min-width: 900px) {
+  main { grid-template-columns: 1.55fr 1fr; align-items: start; }
+  .held img { max-height: 52vh; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .held { grid-template-columns: 1fr 1fr; }
+  .held img { max-height: 70vh; }
+}
+@media (max-width: 400px) {
+  .merk { font-size: 1.25rem; }
+  .knop { font-size: 1.1em; padding-inline: .8rem; }
+}
+/* Wandtablet. De hoogte-eisen houden de Pixel (staand 412 breed, liggend 412 hoog) buiten deze regels. */
+@media (min-width: 700px) and (min-height: 600px) {
+  .klok { font-size: clamp(4.5rem, 10vmin, 5.5rem); letter-spacing: .01em; }
+  .datum { font-size: 1.1em; }
+  .held-tekst { padding: 1.4rem; }
+  .knop, summary { min-height: 4.5rem; touch-action: manipulation; }
+  summary { padding-right: 4.6rem; }
+  summary::after { width: 3rem; height: 3rem; font-size: 1.3em; }
+}
+/* Liggend 1024x768: klok, illustratie, knop en de drie tegels passen zonder schuiven. */
+@media (min-width: 900px) and (min-height: 600px) and (max-height: 900px) {
+  .held img { max-height: max(12rem, calc(100vh - 27rem)); max-height: max(12rem, calc(100dvh - 27rem)); }
+}
+/* Staand 768x1024: één kolom, illustratie krimpt zodat alles in beeld blijft. */
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 900px) {
+  .held img { max-height: max(14rem, calc(100vh - 44rem)); max-height: max(14rem, calc(100dvh - 44rem)); }
+  .held-tekst p { max-width: none; }
+}
+/* Wandtablet: de drie statussen van .vast (alleen de lokale pagina) blijven leesbaar als de tegel dicht is.
+   Openklappen toont de extra uitleg. Zonder ::details-content blijft de gewone inklaptegel over. */
+@supports selector(::details-content) {
+  @media (min-width: 700px) and (min-height: 600px) {
+    .vast::details-content { content-visibility: visible; }
+    .vast:not([open]) .klein:not(#gemeten) { display: none; }
+    .vast > .lijst { margin-bottom: .5rem; }
+    .vast .lijst li { padding-block: .35rem; }
+    .vast > .klein { margin-bottom: .75rem; }
+  }
+  /* Staand: statussen naast elkaar, de andere twee tegels delen een rij. */
+  @media (min-width: 700px) and (max-width: 899px) and (min-height: 900px) {
+    .tegels:has(> .vast) { grid-template-columns: 1fr 1fr; align-items: start; }
+    .tegels > .vast { grid-column: 1 / -1; }
+    .vast .lijst { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1rem; }
+    .vast .lijst li { flex-direction: column; gap: .2rem; }
+    .held img { max-height: max(14rem, calc(100vh - 46rem)); max-height: max(14rem, calc(100dvh - 46rem)); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .knop { transition: transform .08s, box-shadow .08s; }
+}
+/* Slaapkamer: rustige donkere kleuren, volgt de instelling van het apparaat. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #15120e; --kaart: #201b15; --inkt: #d9cfbf; --zacht: #aa9c87;
+    --rand: #3d342a; --accent: #8a3f1f; --accent-d: #52230f;
+    --ok: #8cbf8f; --bad: #f0968a; --unk: #aa9c87;
+  }
+  body { background: var(--bg); }
+  .held, .tegel { box-shadow: none; }
+  .held img { filter: brightness(.55) saturate(.8); }
+  .knop { color: #f3e9da; }
+  .knop:hover { background: #9c4a27; }
+  .merk-ez { color: #f3e9da; }
+  summary::after { color: #e09a72; }
+  .st::before, .t-sub[data-s]::before { color: var(--bg); }
+  :focus-visible { outline-color: #8cc8f0; }
+}

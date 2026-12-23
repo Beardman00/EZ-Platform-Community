@@ -1,0 +1,14 @@
+[Unit]
+Description=EZ controle %i
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ez
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/bin/sh -ec 'case "%i" in web) exec /usr/bin/python3 ververs.py ;; kuma) exec /usr/bin/python3 ververs.py --kuma ;; *) exit 2 ;; esac'
+TimeoutStartSec=24
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/ez/www /opt/ez/metingen
+PrivateTmp=yes

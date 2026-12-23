@@ -1,0 +1,6 @@
+[Unit]
+Description=Controleer laatste EZ-back-up
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/nas-backup/backup.env
+ExecStart=/usr/bin/bash /usr/local/lib/nas-backup/leeftijd.sh

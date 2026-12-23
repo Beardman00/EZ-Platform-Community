@@ -1,0 +1,13 @@
+[Unit]
+Description=Back-up en controle naar NAS
+Wants=network-online.target
+After=network-online.target remote-fs.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/nas-backup/backup.env
+CacheDirectory=nas-backup
+Environment=RESTIC_CACHE_DIR=/var/cache/nas-backup
+UMask=0077
+ExecStart=/usr/bin/bash /usr/local/lib/nas-backup/backup.sh backup
+ExecStart=/usr/bin/bash /usr/local/lib/nas-backup/backup.sh check

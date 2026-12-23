@@ -1,0 +1,14 @@
+---
+# Alleen lokale informatiewidgets: geen externe diensten, geen docker.sock.
+
+- greeting:
+    text_size: xl
+    text: EZ Platform · beheer
+
+- datetime:
+    text_size: l
+    locale: nl
+    format:
+      dateStyle: long
+      timeStyle: short
+      hour12: false

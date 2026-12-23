@@ -1,0 +1,12 @@
+{
+  "HOST": "192.0.2.10",
+  "HA": "192.0.2.20",
+  "LAN": "192.0.2.0/24",
+  "NAAM": "thuis.home.arpa",
+  "WEB": 10443,
+  "HAWEB": 18443,
+  "SCRAPE": 18081,
+  "UID": 1000,
+  "GID": 1000,
+  "MELDER": "notify.mobile_app_vervang_mij"
+}

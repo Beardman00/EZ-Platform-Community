@@ -1,0 +1,14 @@
+[Unit]
+Description=EZ uitsluitend status op loopback
+After=network-online.target
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -B /opt/ez-extern/server.py
+Restart=on-failure
+RestartSec=10
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

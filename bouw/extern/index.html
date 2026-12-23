@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6ecdc">
+<meta name="referrer" content="no-referrer">
+<title>EZ Thuis</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <p class="merk"><span class="merk-ez">EZ</span> Thuis</p>
+  <p class="tijd"><time id="klok" class="klok">--:--</time><span id="datum" class="datum"></span></p>
+</header>
+
+<main>
+  <section class="held" aria-labelledby="groet">
+    <img src="/huis.svg" width="800" height="450" alt="Illustratie van een eigentijds huis met verlichte ramen tussen bomen en heuvels in de avondzon">
+    <div class="held-tekst">
+      <h1 id="groet">Welkom thuis</h1>
+      <p>Hier zie je op afstand of thuis alles werkt. Bedienen kan hier niet.</p>
+      <a class="knop" href="/">Verversen <span aria-hidden="true">↻</span></a>
+    </div>
+  </section>
+
+  <section class="tegels" aria-label="Status en uitleg">
+    <details class="tegel" id="status" open>
+      <summary>
+        <span class="t-titel">Systeemstatus</span>
+        <span class="t-sub" id="totaal" role="status" data-s="unk">Status onbekend</span>
+      </summary>
+      <ul class="lijst">
+        <li id="s-ha" data-s="unk"><span class="naam">Home Assistant</span><span class="st">Onbekend</span></li>
+        <li id="s-dns" data-s="unk"><span class="naam">Netwerknamen (DNS)</span><span class="st">Onbekend</span></li>
+        <li id="s-platform" data-s="unk"><span class="naam">Platform</span><span class="st">Onbekend</span></li>
+      </ul>
+      <p class="klein" id="gemeten">Nog geen recente meting. Zonder verse meting tonen we ‘onbekend’.</p>
+    </details>
+
+    <details class="tegel">
+      <summary>
+        <span class="t-titel">Uitleg</span>
+        <span class="t-sub">Wat de status betekent</span>
+      </summary>
+      <ul class="stappen">
+        <li>‘In orde’ betekent dat de dienst bij de laatste meting thuis antwoord gaf.</li>
+        <li>‘Storing’ betekent dat de dienst toen niet goed antwoordde. Geef het door aan de beheerder.</li>
+        <li>‘Onbekend’ betekent dat er geen recente meting is. Dat kan ook aan de verbinding liggen.</li>
+        <li>DNS vertaalt namen van apparaten en websites naar adressen.</li>
+        <li>De status ververst vanzelf, elke halve minuut. Deze pagina werkt via Tailscale.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+</body>
+</html>

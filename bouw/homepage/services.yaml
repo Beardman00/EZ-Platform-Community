@@ -1,0 +1,32 @@
+- Thuis:
+    - EZ Thuis:
+        href: https://__NAAM__:__WEB__/
+    - Home Assistant:
+        href: https://__NAAM__:__HAWEB__/
+- Beheer:
+    - Uptime Kuma:
+        href: http://127.0.0.1:3001/
+- Metingen:
+    - Platformhost:
+        description: Laatste meting van het EZ Platform
+        widget:
+          type: customapi
+          url: http://caddy:8080/metrics.json
+          method: GET
+          refreshInterval: 60000
+          mappings:
+            - field: cpu
+              label: CPU
+              format: text
+            - field: ram
+              label: Geheugen
+              format: text
+            - field: disk
+              label: Schijf
+              format: text
+            - field: tijd
+              label: Gemeten
+              format: text
+            - field: backup
+              label: Kopie
+              format: text

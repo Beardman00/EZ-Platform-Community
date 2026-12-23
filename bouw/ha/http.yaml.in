@@ -1,0 +1,5 @@
+# Voeg samen met het bestaande http-blok na controle van het proxybronadres.
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - "__HOST__"

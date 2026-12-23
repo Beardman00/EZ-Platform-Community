@@ -1,0 +1,8 @@
+{% set patroon = '^[0-9]{1,12}[|](up|ha_down|platform_down|both_down|unknown)$' %}
+{% if value is string and value | regex_match(patroon) %}
+  {% set tijd, status = value.split('|') %}
+  {% set leeftijd = now().timestamp() - (tijd | int) %}
+  {{ status if 0 <= leeftijd <= 90 else 'unknown' }}
+{% else %}
+  unknown
+{% endif %}

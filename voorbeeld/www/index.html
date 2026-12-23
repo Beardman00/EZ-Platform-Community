@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6ecdc">
+<meta name="referrer" content="no-referrer">
+<title>EZ Thuis</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <p class="merk"><span class="merk-ez">EZ</span> Thuis · voorbeeld</p>
+  <p class="tijd"><time id="klok" class="klok">--:--</time><span id="datum" class="datum"></span></p>
+</header>
+
+<main>
+  <section class="held" aria-labelledby="groet">
+    <img src="huis.svg" width="800" height="450" alt="Illustratie van een eigentijds huis met verlichte ramen tussen bomen en heuvels in de avondzon">
+    <div class="held-tekst">
+      <h1 id="groet">Welkom thuis</h1>
+      <p>Verlichting, klimaat en alles in huis bedien je in Home Assistant.</p>
+      <a class="knop" href="uitleg.html">Open Home Assistant <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="tegels" aria-label="Informatie">
+    <details class="tegel vast" id="status">
+      <summary>
+        <span class="t-titel">Systeemstatus</span>
+        <span class="t-sub" id="totaal" role="status" data-s="unk">Status onbekend</span>
+      </summary>
+      <ul class="lijst">
+        <li id="s-ha" data-s="unk"><span class="naam">Home Assistant</span><span class="st">Onbekend</span></li>
+        <li id="s-dns" data-s="unk"><span class="naam">Netwerknamen (DNS)</span><span class="st">Onbekend</span></li>
+        <li id="s-platform" data-s="unk"><span class="naam">Platform</span><span class="st">Onbekend</span></li>
+      </ul>
+      <p class="klein">De DNS-controle kijkt of de lokale naam het verwachte adres oplevert. Die vertaalt namen van apparaten en websites naar adressen.</p>
+      <p class="klein" id="gemeten">Nog geen recente meting. Zonder verse meting tonen we ‘onbekend’.</p>
+    </details>
+
+    <details class="tegel">
+      <summary>
+        <span class="t-titel">Hulp bij storing</span>
+        <span class="t-sub">Wat je zelf kunt proberen</span>
+      </summary>
+      <ol class="stappen">
+        <li>Kijk of dit apparaat verbonden is met de wifi van thuis.</li>
+        <li>Wacht een minuut en tik opnieuw op ‘Open Home Assistant’. De knop werkt ook als de status hier onbekend is.</li>
+        <li>Staat er bij Systeemstatus ‘Storing’ of blijft het misgaan? Geef het door aan de beheerder en noem wat je ziet.</li>
+      </ol>
+    </details>
+
+    <details class="tegel">
+      <summary>
+        <span class="t-titel">Gebruikstips</span>
+        <span class="t-sub">Handig om te weten</span>
+      </summary>
+      <ul class="stappen">
+        <li>In dit voorbeeld opent een uitlegpagina. Met de terugknop van de browser kom je hier terug.</li>
+        <li>Deze pagina werkt alleen binnen het thuisnetwerk.</li>
+        <li>De status ververst vanzelf, elke halve minuut.</li>
+        <li>Zet deze pagina op het startscherm van je telefoon voor snelle toegang.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+</body>
+</html>

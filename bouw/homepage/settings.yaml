@@ -1,0 +1,22 @@
+---
+# Beheerpagina EZ Platform · alleen bereikbaar via de SSH-tunnel
+title: EZ Platform beheer
+description: Beheerpagina van het EZ Platform op de platformhost
+language: nl
+theme: dark
+color: slate
+headerStyle: boxed
+target: _blank
+hideVersion: true
+statusStyle: dot
+
+layout:
+  Thuis:
+    style: row
+    columns: 2
+  Beheer:
+    style: row
+    columns: 3
+  Metingen:
+    style: row
+    columns: 2

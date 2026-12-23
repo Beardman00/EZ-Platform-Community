@@ -1,0 +1,74 @@
+x-basis: &basis
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  networks:
+    - intern
+
+services:
+  caddy:
+    <<: *basis
+    image: docker.io/library/caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports:
+      - "__HOST__:__WEB__:__WEB__/tcp"
+      - "__HOST__:__HAWEB__:__HAWEB__/tcp"
+      - "__HOST__:__SCRAPE__:__SCRAPE__/tcp"
+    volumes:
+      - ./www:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./metingen:/metingen:ro
+      - ./data/caddy:/data
+      - ./data/config:/config
+  kuma:
+    <<: *basis
+    profiles: [bewaking]
+    environment:
+      UPTIME_KUMA_DB_TYPE: sqlite
+    image: docker.io/louislam/uptime-kuma:2.5.13@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
+    ports: ["127.0.0.1:3001:3001"]
+    volumes: ["./data/kuma:/app/data"]
+  homepage:
+    <<: *basis
+    profiles: [beheer]
+    image: ghcr.io/gethomepage/homepage:v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
+    ports: ["127.0.0.1:3080:3000"]
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: "127.0.0.1:3080,localhost:3080"
+      PUID: "__UID__"
+      PGID: "__GID__"
+    volumes: ["./homepage:/app/config"]
+  portainer:
+    restart: unless-stopped
+    profiles: [portainer]
+    image: docker.io/portainer/portainer-ce@sha256:5f54937b7cd8db38d917f529153ad77bdd79752fc6beef9b34b45c6ef305ab9f
+    ports: ["127.0.0.1:9443:9443"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/portainer:/data
+  db:
+    <<: *basis
+    profiles: [database]
+    image: docker.io/postgis/postgis@sha256:09c7e577b69120e6895815344fde4ab2dbf985e499175354c36806dd36a26d28
+    networks: [database]
+    shm_size: 256m
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin
+    secrets: [db_admin]
+    volumes: ["./data/db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+      interval: 10s
+      timeout: 4s
+      retries: 15
+secrets:
+  db_admin:
+    file: ./geheim/db_admin
+networks:
+  intern:
+  database:
+    internal: true
